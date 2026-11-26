@@ -1965,10 +1965,14 @@ body.dialog-open {
 }
 
 /* Official university marks retain their original colors and proportions. */
-.education article { display:block; }
-.school-logo { display:block; object-fit:contain; object-position:left center; margin-bottom:16px; max-width:100%; }
-.umd-logo { width:360px; height:90px; }
-.sppu-logo { width:110px; height:90px; }
+.education article { display:flex; align-items:flex-start; }
+.school-logo { display:block; width:47px; height:47px; flex:0 0 47px; object-fit:contain; object-position:center; margin:0; }
 .research .text-link { display:inline-block; font-size:.875rem; margin-top:8px; }
 
 .experience-row > div:nth-child(2) { max-width:800px; }
+
+/* Anchor navigation skips the section's decorative top padding. */
+.section[id] { scroll-margin-top:calc(24px - 110px); }
+@media(max-width:760px) {
+  .section[id] { scroll-margin-top:calc(24px - 68px); }
+}
