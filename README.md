@@ -37,3 +37,12 @@ Changes are local until committed and deployed through the existing hosting work
 ## Future extension
 
 A chatbot can be added later using a server-side API endpoint, grounded in the portfolio and resume. Keep provider API keys on the server, never in the browser. The current site does not require API keys or a paid AI service.
+
+## University logo sources
+
+Official images are stored locally and displayed without recoloring or redrawing:
+
+- University of Maryland: https://brand.umd.edu/visual-identity/logos (primary horizontal logo).
+- Savitribai Phule Pune University: https://bsw.unipune.ac.in/Logos.html (University Logo).
+
+The publication links were supplied by Atharv. IEEE’s automated access challenge prevented independent verification of the paper metadata; the site uses the project names rather than asserting unverified paper titles.

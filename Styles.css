@@ -18,7 +18,7 @@
 
 html {
   scroll-behavior:smooth;
-  scroll-padding-top:100px;
+  scroll-padding-top:var(--header-height, 77px);
 }
 
 body {
@@ -1104,7 +1104,7 @@ h1 {
 
 .experience-row {
   display:grid;
-  grid-template-columns:190px 1fr 140px;
+  grid-template-columns:190px 1fr;
   gap:35px;
   padding:36px 0;
   border-top:1px solid var(--line);
@@ -1589,7 +1589,7 @@ body.dialog-open {
     max-width:none;
   }
   .experience-row {
-    grid-template-columns:145px 1fr 110px;
+    grid-template-columns:145px 1fr;
     gap:20px;
   }
   .about-grid {
@@ -1617,7 +1617,7 @@ body.dialog-open {
 
 @media(max-width:760px) {
   html {
-    scroll-padding-top:90px;
+    scroll-padding-top:var(--header-height, 68px);
   }
   .wrap {
     width:calc(100% - 40px);
@@ -1963,3 +1963,12 @@ body.dialog-open {
     padding-left:0;
   }
 }
+
+/* Official university marks retain their original colors and proportions. */
+.education article { display:block; }
+.school-logo { display:block; object-fit:contain; object-position:left center; margin-bottom:16px; max-width:100%; }
+.umd-logo { width:360px; height:90px; }
+.sppu-logo { width:110px; height:90px; }
+.research .text-link { display:inline-block; font-size:.875rem; margin-top:8px; }
+
+.experience-row > div:nth-child(2) { max-width:800px; }

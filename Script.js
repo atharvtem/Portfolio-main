@@ -4,8 +4,6 @@
 const projects = {
   recruiter: {
     title: 'RecruiterRadar', category: 'AGENTIC AI · AUG–SEP 2026',
-    summary: 'An AI recruiter-outreach vetting agent that parses resumes and verifies opportunities through live web evidence.',
-    result: 'Manual triage: 15 minutes to under 2 minutes',
     approach: 'A LangGraph workflow connects resume parsing with a self-correcting Tavily search loop. Groq/Gemini fallback supports opportunity verification, suspicious-outreach detection, and percentage-based fit scoring.',
     stack: 'Python, LangGraph, Streamlit, Groq, Gemini, Tavily, LangSmith, Firebase',
     note: 'Reported project results from my resume. Fit scores support human review; they are not guarantees of legitimacy or hiring outcomes.',
@@ -13,8 +11,6 @@ const projects = {
   },
   fieldnote: {
     title: 'Fieldnote', category: 'GENERATIVE AI · OCT–NOV 2026',
-    summary: 'A catalog-grounded product discovery assistant built on Amazon Bedrock Nova Lite with serverless APIs.',
-    result: '92% answer accuracy · 0.76-second median latency',
     approach: 'The assistant grounds product discovery in a catalog. AWS Lambda and API Gateway serve the application, with DynamoDB for data and Cognito for authentication; AWS SAM supports deployment.',
     stack: 'Amazon Bedrock (Nova Lite), Lambda, API Gateway, DynamoDB, Cognito, AWS SAM',
     note: 'Accuracy was measured across 25 test queries. This small evaluation set describes the project test, not a guarantee across all possible questions.',
@@ -22,18 +18,14 @@ const projects = {
   },
   dcfare: {
     title: 'DCFare', category: 'MACHINE LEARNING · AUG–DEC 2025',
-    summary: 'An end-to-end prediction pipeline built around more than 2.5 million Washington, DC taxicab trips.',
-    result: '2.5M+ trips · R² of 0.96 with an MLP',
     approach: 'The project compares ensemble methods and neural models in a supervised learning pipeline. A multilayer perceptron achieved the reported R² score, connecting large-scale trip data with predictive modeling.',
     stack: 'Python, supervised learning, ensemble methods, neural networks',
     note: 'R² is a regression goodness-of-fit metric, not percentage accuracy. Results describe the project evaluation reported in my resume.',
     repo: 'https://github.com/atharvtem/DC_Fare'
   },
   ecointel: {
-    title: 'EcoIntel', category: 'NLP · JUL–DEC 2024 · IEEE ICCC 2025',
-    summary: 'A two-stage pipeline that filters fraudulent reviews before sentiment analysis to produce more reliable customer insights.',
-    result: '11% improvement in prediction reliability',
-    approach: 'XGBoost classifies potentially fraudulent reviews before a CNN-LSTM model analyzes sentiment. Separating review credibility from sentiment helps reduce the influence of unreliable inputs. The work was published at IEEE ICCC 2025.',
+    title: 'EcoIntel', category: 'NLP · JUL–DEC 2024',
+    approach: 'XGBoost classifies potentially fraudulent reviews before a CNN-LSTM model analyzes sentiment. Separating review credibility from sentiment helps reduce the influence of unreliable inputs.',
     stack: 'Python, XGBoost, CNN-LSTM, Gemini API, Streamlit',
     note: 'The improvement is the project result reported in my resume. The workflow shown on this site is an explanatory walkthrough, not a running classifier.',
     repo: 'https://github.com/atharvtem/EcoIntel'
@@ -76,7 +68,7 @@ const dialog = document.querySelector('#project-dialog');
 document.querySelectorAll('[data-project]').forEach(button => {
   button.addEventListener('click', () => {
     const project = projects[button.dataset.project];
-    for (const field of ['title', 'category', 'summary', 'result', 'approach', 'stack', 'note']) {
+    for (const field of ['title', 'category', 'approach', 'stack', 'note']) {
       document.querySelector(`#dialog-${field}`).textContent = project[field];
     }
     document.querySelector('#dialog-repo').href = project.repo;
@@ -96,13 +88,13 @@ const workflows = {
     ['Parse', 'START WITH CONTEXT', 'Understand the candidate.', 'Resume parsing extracts the candidate context needed to assess an opportunity. The goal: evaluate an outreach message in relation to the person receiving it.'],
     ['Search', 'LOOK FOR EVIDENCE', 'Check the opportunity.', 'Tavily searches live web evidence to help verify the opportunity. A self-correcting search loop can revisit the search rather than relying on a single result.'],
     ['Evaluate', 'CONNECT THE SIGNALS', 'Assess risk and fit.', 'The agent uses the gathered evidence to detect suspicious outreach and generate percentage-based fit scores, with Groq/Gemini fallback in the workflow.'],
-    ['Review', 'KEEP PEOPLE IN THE LOOP', 'Make triage more useful.', 'The project reduces manual opportunity triage from 15 minutes to under 2 minutes. The evidence and fit assessment support a person’s decision about what to pursue.']
+    ['Review', 'KEEP PEOPLE IN THE LOOP', 'Make triage more useful.', 'The final assessment brings evidence and candidate context together so a person can decide which opportunities deserve a closer look.']
   ],
   ecointel: [
     ['Reviews', 'START WITH THE INPUT', 'Not every review is trustworthy.', 'Customer reviews contain useful opinions, but fraudulent reviews can distort the picture. EcoIntel separates the credibility problem from the sentiment problem.'],
     ['Filter', 'CHECK CREDIBILITY', 'Filter before interpreting.', 'An XGBoost classification stage identifies potentially fraudulent reviews before they enter the sentiment analysis stage.'],
     ['Analyze', 'UNDERSTAND SENTIMENT', 'Listen to the stronger signal.', 'A CNN-LSTM hybrid analyzes sentiment after the filtering stage, helping surface more reliable customer insights.'],
-    ['Insights', 'EVALUATE THE RESULT', 'Improve prediction reliability.', 'The two-stage pipeline improved prediction reliability by 11% in the project results. The work was published at IEEE ICCC 2025.']
+    ['Insights', 'INTERPRET THE OUTPUT', 'Separate trust from opinion.', 'A review’s credibility and its sentiment answer different questions. Keeping these stages separate helps distinguish unreliable inputs from genuine negative or positive feedback.']
   ]
 };
 let currentWorkflow = 'recruiter';
@@ -192,3 +184,11 @@ if ('IntersectionObserver' in window) {
   }, { rootMargin: '-15% 0px -55% 0px', threshold: 0 });
   document.querySelectorAll('main > section[id]').forEach(section => observer.observe(section));
 }
+
+const siteHeader = document.querySelector('.site-header');
+function syncHeaderOffset() {
+  document.documentElement.style.setProperty('--header-height', `${siteHeader.getBoundingClientRect().height}px`);
+}
+syncHeaderOffset();
+if ('ResizeObserver' in window) new ResizeObserver(syncHeaderOffset).observe(siteHeader);
+else window.addEventListener('resize', syncHeaderOffset);
